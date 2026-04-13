@@ -15,6 +15,8 @@ Ressources de réponses
 
 ## Comment récupérer et découper proprement une chaîne de caractères 
 
+https://opensource.com/article/22/5/safely-read-user-input-getline
+https://fr.manpages.org/strtok/3
 - Découpage par espace
 - Repérer les variables d'environnement avec $
 - Doit-on gérer l'expansion (signe *) ? Comment ? 
@@ -34,6 +36,9 @@ Comment bien proprement "tout libérer" avant d'utiliser exit ?
 
 ## Comment gérer les processus
 
+https://www.codequoi.com/en/handling-a-file-by-its-descriptor-in-c/
 Créer, affecter tâche à processus, clore processus.
+https://man7.org/linux/man-pages/man2/execve.2.html
+https://medium.com/@soham.phanse/a-simple-pid-controller-in-c-0570277a989a
 Portion clé de la page Wikipedia sur la partie substitution de commande https://en.wikipedia.org/wiki/Command_substitution
 "Shells typically implement command substitution by creating a [child process](https://en.wikipedia.org/wiki/Child_process) to run the first command with its [standard output](https://en.wikipedia.org/wiki/Stdout) [piped](https://en.wikipedia.org/wiki/Pipeline_(Unix)) back to the shell, which reads that output, [parsing](https://en.wikipedia.org/wiki/Parsing) it into words separated by [whitespace](https://en.wikipedia.org/wiki/Whitespace_character). Because the shell can't know it has all the output from the child until the pipe closes or the child dies, it waits until then before it starts another child process to run the second command."
