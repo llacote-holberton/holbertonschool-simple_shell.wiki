@@ -35,3 +35,5 @@ Comment bien proprement "tout libérer" avant d'utiliser exit ?
 ## Comment gérer les processus
 
 Créer, affecter tâche à processus, clore processus.
+Portion clé de la page Wikipedia sur la partie substitution de commande https://en.wikipedia.org/wiki/Command_substitution
+"Shells typically implement command substitution by creating a [child process](https://en.wikipedia.org/wiki/Child_process) to run the first command with its [standard output](https://en.wikipedia.org/wiki/Stdout) [piped](https://en.wikipedia.org/wiki/Pipeline_(Unix)) back to the shell, which reads that output, [parsing](https://en.wikipedia.org/wiki/Parsing) it into words separated by [whitespace](https://en.wikipedia.org/wiki/Whitespace_character). Because the shell can't know it has all the output from the child until the pipe closes or the child dies, it waits until then before it starts another child process to run the second command."
