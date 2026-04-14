@@ -25,3 +25,14 @@ Copy/paste and modify.
 - **Decision**: Will delegate to search command as it is not strictly speaking required for shell to work (just makes it restrictive in behaviour since meaning user needs to put absolute path).
 - **Consequences**: Main() will just need to ensure that its argument envp is propagated as needed to reach the program charged to drill it for PATH.
 
+### ADR-003 (2026-04-14) - Making the main loop "while TRUE then BREAK when readline ends/fail"
+- **Context**: Function dedicated to managing the interactive mode loop.
+- **Options**: 1. Make a first read with getline then "read while getline return different from -1". 2. Make a "always true loop" and manually break as soon as getline returns -1.
+- **Decision**: Went for the "WHILE 1" approach. 
+- **Consequences**: it is slightly less rigorous conceptually but has the merit of simplyfing code (no "first initializing outside of loop"). Especially since it will work the same with a non-interactive run (first loop cycle getline will read what was piped into it stopping at newline, second cycle will read nothing so will stop run).
+
+### ADR-004 (2026-04-14) - Making the loop manager function return parsed line instead of getline's return code
+- **Context**: Function dedicated to managing the interactive mode loop.
+- **Options**: 1. "Bubble up" getline return directly. 2. Return the read string or NULL if getline return is -1.
+- **Decision**: Went for the return read line directly.
+- **Consequences**: it is easier in terms of architecture and normally does not change anything in logical architecture as long as main() properly "cleans and exit" when getting "NULL string" as if it had received (-1 return code) in the other approach.
