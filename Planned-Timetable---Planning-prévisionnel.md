@@ -1,12 +1,12 @@
 Days will be from April 13th to April 21th
-Day 1: discovering project, functional scope, technical constraints, assimilating core concepts (part 1)
-Day 2: first draft of FlowChart, first projection on functions and file splits, assimilating core concepts (part 2)
-Day 3: making a detailed task list for v0.5, creating the process skeleton with "placeholders" for the subparts and edge cases.
-Day 4: implementing the case "absolute path, no arguments", with exit + correct error management + initializing test suite.
-Day 5: implementing the case "relative path, needing to use PATH", with correct error management + adequate unit tests.
-Day 6: full tests course + documentation structuration.
-Day 7: BREAK! BECAUSE IT MATTERS.
-Day 8: code finetuning + documentation fine-tuning.
+* Day 1: discovering project, functional scope, technical constraints, assimilating core concepts (part 1)
+* Day 2: first draft of FlowChart, first projection on functions and file splits, assimilating core concepts (part 2)
+* Day 3: making a detailed task list for v0.5, creating the process skeleton with "placeholders" for the subparts and edge cases.
+* Day 4: implementing the case "absolute path, no arguments", with exit + correct error management + initializing test suite.
+* Day 5: implementing the case "relative path, needing to use PATH", with correct error management + adequate unit tests.
+* Day 6: full tests course + documentation structuration.
+* Day 7: BREAK! BECAUSE IT MATTERS.
+* Day 8: code finetuning + documentation fine-tuning.
 
 Tasks
 1. Create orchestration skeleton
