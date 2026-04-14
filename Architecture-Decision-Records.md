@@ -36,3 +36,9 @@ Copy/paste and modify.
 - **Options**: 1. "Bubble up" getline return directly. 2. Return the read string or NULL if getline return is -1.
 - **Decision**: Went for the return read line directly.
 - **Consequences**: it is easier in terms of architecture and normally does not change anything in logical architecture as long as main() properly "cleans and exit" when getting "NULL string" as if it had received (-1 return code) in the other approach.
+
+### ADR-005 (2026-04-14) - Creating an intermediate orchestrator which just handles information passthrough.
+- **Context**: Architecture of the logic from "I got some line to examine" to "I finished running command if it existed".
+- **Options**: 1. Try to make an all-in-one. 2. Try to make separate functions called in main. 3. Have a function which just calls the separate ones.
+- **Decision**: Went for the 3. Intermediate orchestrator because 1 could not fit ever in 40 lines and 2 was barely better.
+- **Consequences**: The intermediate process will just hold the "results" of the "level 3 ones" meaning "array of tokens", "command fullpath" and "return codes of subfunctions". In particular this function won't make any string duplication.
