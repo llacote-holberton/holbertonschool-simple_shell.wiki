@@ -42,3 +42,21 @@ Copy/paste and modify.
 - **Options**: 1. Try to make an all-in-one. 2. Try to make separate functions called in main. 3. Have a function which just calls the separate ones.
 - **Decision**: Went for the 3. Intermediate orchestrator because 1 could not fit ever in 40 lines and 2 was barely better.
 - **Consequences**: The intermediate process will just hold the "results" of the "level 3 ones" meaning "array of tokens", "command fullpath" and "return codes of subfunctions". In particular this function won't make any string duplication.
+
+### ADR-006 (2026-04-14) - Not requiring pointer of tokens array as argument for tokenizers.
+- **Context**: function dedicated to the parsing and split of a string into an array of subparts.
+- **Options**: 1: Have caller provide the adress of the strings array pointer. 2. Don't request anything and juste create+return the array.
+- **Decision**: Went for 2 as... a) Option 1 would have required a "triple pointer" argument not very readable b) Ultimately it didn't bring anything since the pointer would have been provided empty.
+- **Consequences**: Tokenize_string directly creates the array in its body (so "start as owner") BUT entirely delegates the management of the array and subpointers to caller by returning it.
+
+### ADR-007 (2026-04-15) - Making tokenizer flexible on delimiters set.
+- **Context**: function dedicated to the parsing and split of a string into an array of subparts.
+- **Options**: 1: Just have "fixed set" to use. 2. Always require caller to provide the set. 3. Allow caller to provide but have a sensible fallback.
+- **Decision**: Went for 3 as... a) Option 1 was fine as long as only one use-case, but exchanges with peers showed other potential use-cases. b) Refactor to support providing delimiters AND set a fallback was very minor, high benefit/effort ratio.
+- **Consequences**: Tokenize_string has now adjustable behaviour depending on a "delimiters" character set being or not provided by caller.
+
+### ADR-008 (2026-04-15) - Putting tokenize_string in own file "tokenizers.c"
+- **Context**: function dedicated to the parsing and split of a string into an array of subparts.
+- **Options**: 1: Just keep it in main. 2. Put it in "generic toolbox file" like utils.c or tools.c 3. Put in dedicated file tokenizer(s).c
+- **Decision**: Went for 3 as... a) Per previous decision it became a potentially reusable function b) Current implementation is too big for betty so will need to be split in smaller functions YET only one "public facing" function is needed.
+- **Consequences**: Tokenize_string has been set in a "tokenizers.c" file (name plural in case we develop variants of behaviours).
